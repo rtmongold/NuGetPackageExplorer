@@ -12,6 +12,7 @@ using NuGet.Credentials;
 using NuGet.Protocol;
 
 using NuGetPackageExplorer.Types;
+using NuGetPackageExplorter.Themes;
 
 using NuGetPe;
 
@@ -28,6 +29,9 @@ namespace PackageExplorer
     {
 #pragma warning disable CS8618 // Non-nullable field is uninitialized.
         [RequiresUnreferencedCode("DiagnosticsClient initialization uses reflection.")]
+        
+        private ThemeManager _themeManager;
+
         public App()
 #pragma warning restore CS8618 // Non-nullable field is uninitialized.
         {
@@ -97,6 +101,50 @@ namespace PackageExplorer
                     return;
                 }
             }
+            
+            _themeManager = ThemeManager.Instance;
+
+            LoadThemePreference();
+
+            _themeManager.ThemeChanged += ThemeManager_ThemeChanged;
+        }
+
+        private void LoadThemePreference()
+        {
+            try
+            {
+                string savedTheme = Properties.Settings.Default.Theme ?? "System";
+                
+                if (Enum.TryParse<ThemeManager.Theme>(savedTheme, out var theme))
+                {
+                    _themeManager.CurrentTheme = theme;
+                }
+                else
+                {
+                    _themeManager.CurrentTheme = ThemeManager.Theme.System;
+                }
+            }
+            catch
+            {
+                _themeManager.CurrentTheme = ThemeManager.Theme.System;
+            }
+        }
+ 
+        private void ThemeManager_ThemeChanged(object sender, ThemeChangedEventArgs e)
+        {
+            System.Diagnostics.Debug.WriteLine($"Theme changed to: {e.Theme.GetFriendlyName()}");
+ 
+            SaveThemePreference(e.Theme);
+        }
+ 
+        private void SaveThemePreference(ThemeManager.Theme theme)
+        {
+            try
+            {
+                Properties.Settings.Default.Theme = theme.ToString();
+                Properties.Settings.Default.Save();
+            }
+            catch { }
         }
 
         [RequiresUnreferencedCode("MEF composition is used to resolve credential providers via reflection.")]

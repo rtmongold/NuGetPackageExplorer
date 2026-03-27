@@ -1,0 +1,311 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ============================================ -->
+    <!-- Light Theme Color Definitions               -->
+    <!-- ============================================ -->
+    
+    <!-- Primary Background Colors -->
+    <Color x:Key="LightTheme.Background.Primary">#FFFFFF</Color>
+    <Color x:Key="LightTheme.Background.Secondary">#F3F3F3</Color>
+    <Color x:Key="LightTheme.Background.Tertiary">#EBEBEB</Color>
+    <Color x:Key="LightTheme.Background.Highlight">#E0E0E0</Color>
+    
+    <!-- Foreground/Text Colors -->
+    <Color x:Key="LightTheme.Foreground.Primary">#000000</Color>
+    <Color x:Key="LightTheme.Foreground.Secondary">#333333</Color>
+    <Color x:Key="LightTheme.Foreground.Tertiary">#666666</Color>
+    <Color x:Key="LightTheme.Foreground.Disabled">#999999</Color>
+    
+    <!-- Border Colors -->
+    <Color x:Key="LightTheme.Border.Default">#D0D0D0</Color>
+    <Color x:Key="LightTheme.Border.Light">#E0E0E0</Color>
+    <Color x:Key="LightTheme.Border.Dark">#C0C0C0</Color>
+    
+    <!-- Accent Colors -->
+    <Color x:Key="LightTheme.Accent.Primary">#0066CC</Color>
+    <Color x:Key="LightTheme.Accent.Secondary">#0052A3</Color>
+    <Color x:Key="LightTheme.Accent.Highlight">#0078D4</Color>
+    
+    <!-- Status Colors -->
+    <Color x:Key="LightTheme.Status.Success">#107C10</Color>
+    <Color x:Key="LightTheme.Status.Warning">#FFB900</Color>
+    <Color x:Key="LightTheme.Status.Error">#E81B23</Color>
+    <Color x:Key="LightTheme.Status.Info">#0078D4</Color>
+    
+    <!-- Selection Colors -->
+    <Color x:Key="LightTheme.Selection.Background">#C7D4E8</Color>
+    <Color x:Key="LightTheme.Selection.Foreground">#000000</Color>
+    
+    <!-- ============================================ -->
+    <!-- Brush Definitions                           -->
+    <!-- ============================================ -->
+    
+    <!-- Background Brushes -->
+    <SolidColorBrush x:Key="LightTheme.BackgroundBrush" Color="{StaticResource LightTheme.Background.Primary}"/>
+    <SolidColorBrush x:Key="LightTheme.SecondaryBackgroundBrush" Color="{StaticResource LightTheme.Background.Secondary}"/>
+    <SolidColorBrush x:Key="LightTheme.TertiaryBackgroundBrush" Color="{StaticResource LightTheme.Background.Tertiary}"/>
+    <SolidColorBrush x:Key="LightTheme.HighlightBackgroundBrush" Color="{StaticResource LightTheme.Background.Highlight}"/>
+    
+    <!-- Foreground Brushes -->
+    <SolidColorBrush x:Key="LightTheme.ForegroundBrush" Color="{StaticResource LightTheme.Foreground.Primary}"/>
+    <SolidColorBrush x:Key="LightTheme.SecondaryForegroundBrush" Color="{StaticResource LightTheme.Foreground.Secondary}"/>
+    <SolidColorBrush x:Key="LightTheme.TertiaryForegroundBrush" Color="{StaticResource LightTheme.Foreground.Tertiary}"/>
+    <SolidColorBrush x:Key="LightTheme.DisabledForegroundBrush" Color="{StaticResource LightTheme.Foreground.Disabled}"/>
+    
+    <!-- Border Brushes -->
+    <SolidColorBrush x:Key="LightTheme.BorderBrush" Color="{StaticResource LightTheme.Border.Default}"/>
+    <SolidColorBrush x:Key="LightTheme.BorderLightBrush" Color="{StaticResource LightTheme.Border.Light}"/>
+    <SolidColorBrush x:Key="LightTheme.BorderDarkBrush" Color="{StaticResource LightTheme.Border.Dark}"/>
+    
+    <!-- Accent Brushes -->
+    <SolidColorBrush x:Key="LightTheme.AccentBrush" Color="{StaticResource LightTheme.Accent.Primary}"/>
+    <SolidColorBrush x:Key="LightTheme.AccentSecondaryBrush" Color="{StaticResource LightTheme.Accent.Secondary}"/>
+    <SolidColorBrush x:Key="LightTheme.AccentHighlightBrush" Color="{StaticResource LightTheme.Accent.Highlight}"/>
+    
+    <!-- Status Brushes -->
+    <SolidColorBrush x:Key="LightTheme.SuccessBrush" Color="{StaticResource LightTheme.Status.Success}"/>
+    <SolidColorBrush x:Key="LightTheme.WarningBrush" Color="{StaticResource LightTheme.Status.Warning}"/>
+    <SolidColorBrush x:Key="LightTheme.ErrorBrush" Color="{StaticResource LightTheme.Status.Error}"/>
+    <SolidColorBrush x:Key="LightTheme.InfoBrush" Color="{StaticResource LightTheme.Status.Info}"/>
+    
+    <!-- Selection Brushes -->
+    <SolidColorBrush x:Key="LightTheme.SelectionBackgroundBrush" Color="{StaticResource LightTheme.Selection.Background}"/>
+    <SolidColorBrush x:Key="LightTheme.SelectionForegroundBrush" Color="{StaticResource LightTheme.Selection.Foreground}"/>
+    
+    <!-- ============================================ -->
+    <!-- Control Styles                              -->
+    <!-- ============================================ -->
+    
+    <!-- Button Style -->
+    <Style x:Key="LightTheme.ButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource LightTheme.HighlightBackgroundBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource LightTheme.ForegroundBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource LightTheme.BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="12,6"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="border" 
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="4"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource LightTheme.AccentBrush}"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource LightTheme.AccentSecondaryBrush}"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{StaticResource LightTheme.DisabledForegroundBrush}"/>
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource LightTheme.TertiaryBackgroundBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- TextBox Style -->
+    <Style x:Key="LightTheme.TextBoxStyle" TargetType="TextBox">
+        <Setter Property="Background" Value="{StaticResource LightTheme.BackgroundBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource LightTheme.ForegroundBrush}"/>
+        <Setter Property="CaretBrush" Value="{StaticResource LightTheme.AccentBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource LightTheme.BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="8,6"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="4">
+                        <ScrollViewer x:Name="PART_ContentHost" 
+                                      Margin="{TemplateBinding Padding}"
+                                      VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource LightTheme.BorderDarkBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsFocused" Value="True">
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource LightTheme.AccentBrush}"/>
+                            <Setter TargetName="border" Property="BorderThickness" Value="2"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{StaticResource LightTheme.DisabledForegroundBrush}"/>
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource LightTheme.TertiaryBackgroundBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ComboBox Style -->
+    <Style x:Key="LightTheme.ComboBoxStyle" TargetType="ComboBox">
+        <Setter Property="Background" Value="{StaticResource LightTheme.BackgroundBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource LightTheme.ForegroundBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource LightTheme.BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+
+    <!-- ListBox Style -->
+    <Style x:Key="LightTheme.ListBoxStyle" TargetType="ListBox">
+        <Setter Property="Background" Value="{StaticResource LightTheme.BackgroundBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource LightTheme.ForegroundBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource LightTheme.BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+
+    <!-- ListBoxItem Style -->
+    <Style x:Key="LightTheme.ListBoxItemStyle" TargetType="ListBoxItem">
+        <Setter Property="Foreground" Value="{StaticResource LightTheme.ForegroundBrush}"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Padding" Value="8,4"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource LightTheme.HighlightBackgroundBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource LightTheme.SelectionBackgroundBrush}"/>
+                            <Setter Property="Foreground" Value="{StaticResource LightTheme.SelectionForegroundBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- TreeView Style -->
+    <Style x:Key="LightTheme.TreeViewStyle" TargetType="TreeView">
+        <Setter Property="Background" Value="{StaticResource LightTheme.BackgroundBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource LightTheme.ForegroundBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource LightTheme.BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+
+    <!-- TreeViewItem Style -->
+    <Style x:Key="LightTheme.TreeViewItemStyle" TargetType="TreeViewItem">
+        <Setter Property="Foreground" Value="{StaticResource LightTheme.ForegroundBrush}"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Padding" Value="4,2"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TreeViewItem">
+                    <StackPanel>
+                        <Border x:Name="Bd" 
+                                Background="{TemplateBinding Background}"
+                                Padding="{TemplateBinding Padding}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <ToggleButton x:Name="Expander" 
+                                              IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}}"
+                                              Foreground="{StaticResource LightTheme.TertiaryForegroundBrush}"/>
+                                <ContentPresenter Grid.Column="1" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <ItemsPresenter x:Name="ItemsHost" Visibility="Collapsed"/>
+                    </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsExpanded" Value="True">
+                            <Setter TargetName="ItemsHost" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource LightTheme.HighlightBackgroundBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource LightTheme.SelectionBackgroundBrush}"/>
+                            <Setter Property="Foreground" Value="{StaticResource LightTheme.SelectionForegroundBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Window Style -->
+    <Style x:Key="LightTheme.WindowStyle" TargetType="Window">
+        <Setter Property="Background" Value="{StaticResource LightTheme.BackgroundBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource LightTheme.ForegroundBrush}"/>
+    </Style>
+
+    <!-- Menu Style -->
+    <Style x:Key="LightTheme.MenuStyle" TargetType="Menu">
+        <Setter Property="Background" Value="{StaticResource LightTheme.SecondaryBackgroundBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource LightTheme.ForegroundBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource LightTheme.BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+    </Style>
+
+    <!-- MenuItem Style -->
+    <Style x:Key="LightTheme.MenuItemStyle" TargetType="MenuItem">
+        <Setter Property="Foreground" Value="{StaticResource LightTheme.ForegroundBrush}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="MenuItem">
+                    <Border x:Name="border" 
+                            Background="Transparent"
+                            Padding="12,6"
+                            BorderBrush="{StaticResource LightTheme.BorderBrush}">
+                        <ContentPresenter RecognizesAccessKey="True" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsHighlighted" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource LightTheme.HighlightBackgroundBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- StatusBar Style -->
+    <Style x:Key="LightTheme.StatusBarStyle" TargetType="StatusBar">
+        <Setter Property="Background" Value="{StaticResource LightTheme.SecondaryBackgroundBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource LightTheme.ForegroundBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource LightTheme.BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="0,1,0,0"/>
+    </Style>
+
+    <!-- ============================================ -->
+    <!-- Global Application Styles                   -->
+    <!-- ============================================ -->
+
+    <!-- Global Text Style -->
+    <Style TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource LightTheme.ForegroundBrush}"/>
+    </Style>
+
+    <!-- Global Label Style -->
+    <Style TargetType="Label">
+        <Setter Property="Foreground" Value="{StaticResource LightTheme.ForegroundBrush}"/>
+    </Style>
+
+    <!-- Global Window Default -->
+    <Style TargetType="Window">
+        <Setter Property="Background" Value="{StaticResource LightTheme.BackgroundBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource LightTheme.ForegroundBrush}"/>
+    </Style>
+
+</ResourceDictionary>

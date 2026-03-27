@@ -12,6 +12,7 @@
                 <ResourceDictionary Source="Xaml/Toolbar.xaml" />
                 <ResourceDictionary Source="Xaml/PrefixReservedIndicator.xaml" />
                 <ResourceDictionary Source="Xaml/Icons.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/Themes/LightTheme.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
             <!-- Add this in so the designer finds these via StaticResource.
@@ -140,6 +141,8 @@
                 <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
                 <Setter Property="UseLayoutRounding" Value="True" />
                 <Setter Property="SnapsToDevicePixels" Value="True" />
+                <Setter Property="Background" Value="{DynamicResource DarkTheme.BackgroundBrush}"/>
+                <Setter Property="Foreground" Value="{DynamicResource DarkTheme.ForegroundBrush}"/>
             </Style>
 
             <Style TargetType="{x:Type GridSplitter}">

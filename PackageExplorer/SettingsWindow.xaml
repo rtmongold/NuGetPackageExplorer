@@ -1,0 +1,72 @@
+<Window x:Class="NuGetPackageExplorer.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Settings" Height="300" Width="400"
+        Background="{DynamicResource DarkTheme.BackgroundBrush}"
+        Foreground="{DynamicResource DarkTheme.ForegroundBrush}"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize">
+    <Grid Margin="20">
+        <StackPanel VerticalAlignment="Top" Spacing="20">
+            <TextBlock Text="Settings" 
+                       FontSize="18" 
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource DarkTheme.ForegroundBrush}"/>
+
+            <StackPanel Spacing="10">
+                <TextBlock Text="Appearance" 
+                           FontSize="14" 
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource DarkTheme.ForegroundBrush}"/>
+
+                <StackPanel Margin="20,0,0,0" Spacing="8">
+                    <TextBlock Text="Theme:" 
+                               Foreground="{DynamicResource DarkTheme.SecondaryForegroundBrush}"/>
+
+                    <StackPanel Spacing="6">
+                       <RadioButton x:Name="LightThemeOption"
+                                     Content="Light Theme"
+                                     Foreground="{DynamicResource DarkTheme.ForegroundBrush}"
+                                     GroupName="ThemeGroup"
+                                     Checked="LightThemeOption_Checked"/>
+
+                        <RadioButton x:Name="DarkThemeOption"
+                                     Content="Dark Theme"
+                                     Foreground="{DynamicResource DarkTheme.ForegroundBrush}"
+                                     GroupName="ThemeGroup"
+                                     Checked="DarkThemeOption_Checked"/>
+
+                        <RadioButton x:Name="SystemThemeOption"
+                                     Content="Follow System Settings"
+                                     Foreground="{DynamicResource DarkTheme.ForegroundBrush}"
+                                     GroupName="ThemeGroup"
+                                     IsChecked="True"
+                                     Checked="SystemThemeOption_Checked"/>
+                    </StackPanel>
+
+                    <TextBlock x:Name="ThemeDescription"
+                               Text="Automatically follows your Windows system theme preference."
+                               Foreground="{DynamicResource DarkTheme.TertiaryForegroundBrush}"
+                               FontSize="11"
+                               TextWrapping="Wrap"
+                               Margin="20,10,0,0"/>
+                </StackPanel>
+            </StackPanel>
+
+            <Separator Background="{DynamicResource DarkTheme.BorderBrush}" Height="1"/>
+
+            <DockPanel LastChildFill="False">
+                <Button Content="Close" 
+                        Click="CloseButton_Click"
+                        Padding="20,8"
+                        DockPanel.Dock="Right"
+                        Background="{DynamicResource DarkTheme.HighlightBackgroundBrush}"
+                        Foreground="{DynamicResource DarkTheme.ForegroundBrush}"
+                        BorderBrush="{DynamicResource DarkTheme.BorderBrush}"
+                        BorderThickness="1"
+                        Cursor="Hand"/>
+            </DockPanel>
+        </StackPanel>
+    </Grid>
+</Window>

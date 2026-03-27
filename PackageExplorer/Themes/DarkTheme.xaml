@@ -1,0 +1,309 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ============================================ -->
+    <!-- Dark Theme Color Definitions                -->
+    <!-- ============================================ -->
+    
+    <!-- Primary Background Colors -->
+    <Color x:Key="DarkTheme.Background.Primary">#1E1E1E</Color>
+    <Color x:Key="DarkTheme.Background.Secondary">#252526</Color>
+    <Color x:Key="DarkTheme.Background.Tertiary">#2D2D30</Color>
+    <Color x:Key="DarkTheme.Background.Highlight">#3E3E42</Color>
+    
+    <!-- Foreground/Text Colors -->
+    <Color x:Key="DarkTheme.Foreground.Primary">#FFFFFF</Color>
+    <Color x:Key="DarkTheme.Foreground.Secondary">#CCCCCC</Color>
+    <Color x:Key="DarkTheme.Foreground.Tertiary">#999999</Color>
+    <Color x:Key="DarkTheme.Foreground.Disabled">#666666</Color>
+    
+    <!-- Border Colors -->
+    <Color x:Key="DarkTheme.Border.Default">#3E3E42</Color>
+    <Color x:Key="DarkTheme.Border.Light">#454545</Color>
+    <Color x:Key="DarkTheme.Border.Dark">#2D2D30</Color>
+    
+    <!-- Accent Colors -->
+    <Color x:Key="DarkTheme.Accent.Primary">#007ACC</Color>
+    <Color x:Key="DarkTheme.Accent.Secondary">#0E639C</Color>
+    <Color x:Key="DarkTheme.Accent.Highlight">#1177BB</Color>
+    
+    <!-- Status Colors -->
+    <Color x:Key="DarkTheme.Status.Success">#4EC9B0</Color>
+    <Color x:Key="DarkTheme.Status.Warning">#DCDCAA</Color>
+    <Color x:Key="DarkTheme.Status.Error">#F48771</Color>
+    <Color x:Key="DarkTheme.Status.Info">#9CDCFE</Color>
+    
+    <!-- Selection Colors -->
+    <Color x:Key="DarkTheme.Selection.Background">#094771</Color>
+    <Color x:Key="DarkTheme.Selection.Foreground">#FFFFFF</Color>
+    
+    <!-- ============================================ -->
+    <!-- Brush Definitions                           -->
+    <!-- ============================================ -->
+    
+    <!-- Background Brushes -->
+    <SolidColorBrush x:Key="DarkTheme.BackgroundBrush" Color="{StaticResource DarkTheme.Background.Primary}"/>
+    <SolidColorBrush x:Key="DarkTheme.SecondaryBackgroundBrush" Color="{StaticResource DarkTheme.Background.Secondary}"/>
+    <SolidColorBrush x:Key="DarkTheme.TertiaryBackgroundBrush" Color="{StaticResource DarkTheme.Background.Tertiary}"/>
+    <SolidColorBrush x:Key="DarkTheme.HighlightBackgroundBrush" Color="{StaticResource DarkTheme.Background.Highlight}"/>
+    
+    <!-- Foreground Brushes -->
+    <SolidColorBrush x:Key="DarkTheme.ForegroundBrush" Color="{StaticResource DarkTheme.Foreground.Primary}"/>
+    <SolidColorBrush x:Key="DarkTheme.SecondaryForegroundBrush" Color="{StaticResource DarkTheme.Foreground.Secondary}"/>
+    <SolidColorBrush x:Key="DarkTheme.TertiaryForegroundBrush" Color="{StaticResource DarkTheme.Foreground.Tertiary}"/>
+    <SolidColorBrush x:Key="DarkTheme.DisabledForegroundBrush" Color="{StaticResource DarkTheme.Foreground.Disabled}"/>
+    
+    <!-- Border Brushes -->
+    <SolidColorBrush x:Key="DarkTheme.BorderBrush" Color="{StaticResource DarkTheme.Border.Default}"/>
+    <SolidColorBrush x:Key="DarkTheme.BorderLightBrush" Color="{StaticResource DarkTheme.Border.Light}"/>
+    <SolidColorBrush x:Key="DarkTheme.BorderDarkBrush" Color="{StaticResource DarkTheme.Border.Dark}"/>
+    
+    <!-- Accent Brushes -->
+    <SolidColorBrush x:Key="DarkTheme.AccentBrush" Color="{StaticResource DarkTheme.Accent.Primary}"/>
+    <SolidColorBrush x:Key="DarkTheme.AccentSecondaryBrush" Color="{StaticResource DarkTheme.Accent.Secondary}"/>
+    <SolidColorBrush x:Key="DarkTheme.AccentHighlightBrush" Color="{StaticResource DarkTheme.Accent.Highlight}"/>
+    
+    <!-- Status Brushes -->
+    <SolidColorBrush x:Key="DarkTheme.SuccessBrush" Color="{StaticResource DarkTheme.Status.Success}"/>
+    <SolidColorBrush x:Key="DarkTheme.WarningBrush" Color="{StaticResource DarkTheme.Status.Warning}"/>
+    <SolidColorBrush x:Key="DarkTheme.ErrorBrush" Color="{StaticResource DarkTheme.Status.Error}"/>
+    <SolidColorBrush x:Key="DarkTheme.InfoBrush" Color="{StaticResource DarkTheme.Status.Info}"/>
+    
+    <!-- Selection Brushes -->
+    <SolidColorBrush x:Key="DarkTheme.SelectionBackgroundBrush" Color="{StaticResource DarkTheme.Selection.Background}"/>
+    <SolidColorBrush x:Key="DarkTheme.SelectionForegroundBrush" Color="{StaticResource DarkTheme.Selection.Foreground}"/>
+    
+    <!-- ============================================ -->
+    <!-- Control Styles                              -->
+    <!-- ============================================ -->
+    
+    <!-- Button Style -->
+    <Style x:Key="DarkTheme.ButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource DarkTheme.HighlightBackgroundBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource DarkTheme.ForegroundBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource DarkTheme.BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="12,6"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="border" 
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="4"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource DarkTheme.AccentBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource DarkTheme.AccentSecondaryBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{StaticResource DarkTheme.DisabledForegroundBrush}"/>
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource DarkTheme.TertiaryBackgroundBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- TextBox Style -->
+    <Style x:Key="DarkTheme.TextBoxStyle" TargetType="TextBox">
+        <Setter Property="Background" Value="{StaticResource DarkTheme.SecondaryBackgroundBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource DarkTheme.ForegroundBrush}"/>
+        <Setter Property="CaretBrush" Value="{StaticResource DarkTheme.AccentBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource DarkTheme.BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="8,6"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="4">
+                        <ScrollViewer x:Name="PART_ContentHost" 
+                                      Margin="{TemplateBinding Padding}"
+                                      VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource DarkTheme.BorderLightBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsFocused" Value="True">
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource DarkTheme.AccentBrush}"/>
+                            <Setter TargetName="border" Property="BorderThickness" Value="2"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{StaticResource DarkTheme.DisabledForegroundBrush}"/>
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource DarkTheme.TertiaryBackgroundBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ComboBox Style -->
+    <Style x:Key="DarkTheme.ComboBoxStyle" TargetType="ComboBox">
+        <Setter Property="Background" Value="{StaticResource DarkTheme.SecondaryBackgroundBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource DarkTheme.ForegroundBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource DarkTheme.BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+
+    <!-- ListBox Style -->
+    <Style x:Key="DarkTheme.ListBoxStyle" TargetType="ListBox">
+        <Setter Property="Background" Value="{StaticResource DarkTheme.SecondaryBackgroundBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource DarkTheme.ForegroundBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource DarkTheme.BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+
+    <!-- ListBoxItem Style -->
+    <Style x:Key="DarkTheme.ListBoxItemStyle" TargetType="ListBoxItem">
+        <Setter Property="Foreground" Value="{StaticResource DarkTheme.ForegroundBrush}"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Padding" Value="8,4"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource DarkTheme.HighlightBackgroundBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource DarkTheme.SelectionBackgroundBrush}"/>
+                            <Setter Property="Foreground" Value="{StaticResource DarkTheme.SelectionForegroundBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- TreeView Style -->
+    <Style x:Key="DarkTheme.TreeViewStyle" TargetType="TreeView">
+        <Setter Property="Background" Value="{StaticResource DarkTheme.SecondaryBackgroundBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource DarkTheme.ForegroundBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource DarkTheme.BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+
+    <!-- TreeViewItem Style -->
+    <Style x:Key="DarkTheme.TreeViewItemStyle" TargetType="TreeViewItem">
+        <Setter Property="Foreground" Value="{StaticResource DarkTheme.ForegroundBrush}"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Padding" Value="4,2"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TreeViewItem">
+                    <StackPanel>
+                        <Border x:Name="Bd" 
+                                Background="{TemplateBinding Background}"
+                                Padding="{TemplateBinding Padding}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <ToggleButton x:Name="Expander" 
+                                              IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}}"
+                                              Foreground="{StaticResource DarkTheme.TertiaryForegroundBrush}"/>
+                                <ContentPresenter Grid.Column="1" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <ItemsPresenter x:Name="ItemsHost" Visibility="Collapsed"/>
+                    </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsExpanded" Value="True">
+                            <Setter TargetName="ItemsHost" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource DarkTheme.HighlightBackgroundBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource DarkTheme.SelectionBackgroundBrush}"/>
+                            <Setter Property="Foreground" Value="{StaticResource DarkTheme.SelectionForegroundBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Window Style -->
+    <Style x:Key="DarkTheme.WindowStyle" TargetType="Window">
+        <Setter Property="Background" Value="{StaticResource DarkTheme.BackgroundBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource DarkTheme.ForegroundBrush}"/>
+    </Style>
+
+    <!-- Menu Style -->
+    <Style x:Key="DarkTheme.MenuStyle" TargetType="Menu">
+        <Setter Property="Background" Value="{StaticResource DarkTheme.SecondaryBackgroundBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource DarkTheme.ForegroundBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource DarkTheme.BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+    </Style>
+
+    <!-- MenuItem Style -->
+    <Style x:Key="DarkTheme.MenuItemStyle" TargetType="MenuItem">
+        <Setter Property="Foreground" Value="{StaticResource DarkTheme.ForegroundBrush}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="MenuItem">
+                    <Border x:Name="border" 
+                            Background="Transparent"
+                            Padding="12,6"
+                            BorderBrush="{StaticResource DarkTheme.BorderBrush}">
+                        <ContentPresenter RecognizesAccessKey="True" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsHighlighted" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource DarkTheme.HighlightBackgroundBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- StatusBar Style -->
+    <Style x:Key="DarkTheme.StatusBarStyle" TargetType="StatusBar">
+        <Setter Property="Background" Value="{StaticResource DarkTheme.SecondaryBackgroundBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource DarkTheme.ForegroundBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource DarkTheme.BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="0,1,0,0"/>
+    </Style>
+
+    <!-- ============================================ -->
+    <!-- Global Application Styles                   -->
+    <!-- ============================================ -->
+
+    <!-- Global Text Style -->
+    <Style TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource DarkTheme.ForegroundBrush}"/>
+    </Style>
+
+    <!-- Global Label Style -->
+    <Style TargetType="Label">
+        <Setter Property="Foreground" Value="{StaticResource DarkTheme.ForegroundBrush}"/>
+    </Style>
+
+    <!-- Global Window Default -->
+    <Style TargetType="Window">
+        <Setter Property="Background" Value="{StaticResource DarkTheme.BackgroundBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource DarkTheme.ForegroundBrush}"/>
+    </Style>
+
+</ResourceDictionary>
